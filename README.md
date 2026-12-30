@@ -20,3 +20,7 @@ The two synthesized voices are Kokoro-82M Heart and Bella. Static WAV tracks und
 
 
 
+## Admin studio
+
+Open [admin.html](admin.html) directly or use Settings → Admin studio. All data is fictional and local. Connect the overview to the existing access checks and permission-filtered statistics before integration. The demo never schedules or publishes real content.
+Open admin.html#Titles and click Chapters beside a novel. Try Bulk upload with the files in sample-chapters. The HTML and Markdown editor shows raw source. This prototype uses localStorage, so use sample data only. Titles and account controls are illustrative. No files, announcements or changes are sent to the live site.

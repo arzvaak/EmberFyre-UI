@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EmberFyre · Admin studio</title><link rel="icon" href="globe.svg"><link rel="stylesheet" href="admin.css"></head>
+<body>
+<aside><a class="brand" href="index.html"><img src="globe.svg" alt="">EmberFyre</a><nav></nav><a class="exit" href="index.html">←　Back to site</a></aside>
+<main>
+<header><button id="menu" aria-label="Menu">☰</button><span>Admin studio　 /　 <strong id="crumb"></strong></span><div class="right"><button id="flakes" aria-label="Toggle snow"><img src="svg/snowflake.svg" alt=""></button><button id="theme" aria-label="Toggle dark mode"></button><button id="bell" aria-label="Open moderation queue"></button><img class="avatar" src="svg/ash.svg" alt="Ash"></div></header>
+<div id="workspace"></div>
+</main>
+<dialog><button class="close" aria-label="Close" onclick="this.parentElement.close()">×</button><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="data.js"></script><script src="publishing.js"></script><script src="admin.js"></script></body></html>

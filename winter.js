@@ -33,7 +33,7 @@ function appearance(){
 $('#snow').onclick=()=>{state.snow=document.body.classList.contains('still');save();appearance()}
 const features=$('article').cloneNode(true)
 function settings(){
- page.innerHTML=`<div class="panel narrow"><h3>Settings</h3>
+ page.innerHTML=`<div class="panel narrow"><h3>Settings</h3><a class="chapter" href="admin.html">Admin studio <span>Open demo →</span></a>
  <label>Dark mode <input id="dark" type="checkbox" ${state.dark?'checked':''}></label>
  <label>Falling snow <input id="flakes" type="checkbox" ${document.body.classList.contains('still')?'':'checked'}></label>
  <label>Reading size <input type="range" min="16" max="30" value="${state.size||20}"></label>
@@ -265,3 +265,18 @@ $('#results').onclick=()=>$('dialog').close()
 window.onhashchange=route
 window.onpagehide=stopAudio
 route()
+
+// Fixed irregular margins keep the paper still when switching chapters.
+function paperEdge(){
+ const points=[]
+ for(let side=0;side<4;side++){
+  for(let i=0;i<160;i++){
+   const t=i*100/160, k=side*160+i
+   const depth=(2.4+1.2*Math.sin(k*23)+Math.max(0,Math.sin(k*.37))*(2+1.8*Math.cos(k*7))).toFixed(1)+'px'
+   const far='calc(100% - '+depth+')'
+   points.push([t+'% '+depth,far+' '+t+'%',(100-t)+'% '+far,depth+' '+(100-t)+'%'][side])
+  }
+ }
+ return 'polygon('+points.join(',')+')'
+}
+document.documentElement.style.setProperty('--paper-edge',paperEdge())
